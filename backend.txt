@@ -1,0 +1,75 @@
+# E-Commerce Backend API Documentation
+
+## Base URL
+All API routes are prefixed with `/api/`
+
+---
+
+## Security Endpoints
+
+### 1. Attack Logs
+- **URL:** `/api/security/logs/`
+- **Method:** `GET`
+- **Description:** Retrieves a descending chronological list of all recorded threat logs.
+- **Response Example (200 OK):**
+  ```json
+  [
+    {
+      "id": 1,
+      "ip": "192.168.1.10",
+      "attack_type": "SQLI",
+      "endpoint": "/api/products/1",
+      "payload": "' OR 1=1 --",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)...",
+      "timestamp": "2023-10-25T10:00:00Z"
+    }
+  ]
+  ```
+
+### 2. Attack Statistics
+- **URL:** `/api/security/stats/`
+- **Method:** `GET`
+- **Description:** Retrieves overall attack statistics, including the total number of attacks and the total number of blocked IPs.
+- **Response Example (200 OK):**
+  ```json
+  {
+    "total_attacks": 105,
+    "blocked_ips": 3
+  }
+  ```
+
+### 3. Attack Types
+- **URL:** `/api/security/types/`
+- **Method:** `GET`
+- **Description:** Retrieves the count of attacks categorized by their type (e.g., SQLI, XSS, DDOS, BRUTE).
+- **Response Example (200 OK):**
+  ```json
+  {
+    "SQLI": 25,
+    "XSS": 15,
+    "DDOS": 50,
+    "BRUTE": 15
+  }
+  ```
+
+### 4. Top Attacking IPs
+- **URL:** `/api/security/top-ips/`
+- **Method:** `GET`
+- **Description:** Retrieves a list of the top 5 IP addresses responsible for the most attacks.
+- **Response Example (200 OK):**
+  ```json
+  [
+    {
+      "ip": "10.0.0.5",
+      "attack_count": 42
+    }
+  ]
+  ```
+
+---
+
+## Other Registered Modules
+*(Endpoints not detailed in current context)*
+- **Authentication:** `/api/auth/`
+- **Products:** `/api/products/`
+- **Cart:** `/api/cart/`

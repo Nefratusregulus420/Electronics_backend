@@ -1,0 +1,134 @@
+# Backend API Integration Documentation
+
+## Base Configuration
+- **Base API Route:** `/api/`
+- **Authentication:** Endpoints under "Actions" require a valid JWT token. Pass it via the `Authorization` header: `Bearer <your_token>`.
+
+---
+
+## Security & Monitoring Endpoints (`/api/security/`)
+
+### 1. Retrieve Attack Logs
+- **URL:** `/api/security/logs/`
+- **Method:** `GET`
+- **Description:** Fetches all recorded threat logs ordered by the most recent timestamp.
+- **Response Example (200 OK):**
+  ```json
+  {
+    "data": [
+      {
+        "id": "1",
+        "ip": "192.168.1.15",
+        "status": "SQLI"
+      },
+      {
+        "id": "2",
+        "ip": "10.0.0.5",
+        "status": "DDOS"
+      }
+    ]
+  }
+  ```
+
+### 2. Retrieve Attack Statistics
+- **URL:** `/api/security/stats/`
+- **Method:** `GET`
+- **Description:** Provides an aggregate overview of the security state.
+- **Response Example (200 OK):**
+  ```json
+  {
+    "data": {
+      "totalLogs": 150,
+      "totalAttacks": 150,
+      "activeThreats": 150,
+      "blockedIPs": 12
+    }
+  }
+  ```
+
+### 3. Retrieve Attack Types Chart Data
+- **URL:** `/api/security/types/`
+- **Method:** `GET`
+- **Description:** Returns the total count of each attack type. Ideal for rendering pie/bar charts.
+- **Response Example (200 OK):**
+  ```json
+  {
+    "SQLI": 45,
+    "XSS": 30,
+    "DDOS": 60,
+    "BRUTE": 15
+  }
+  ```
+
+### 4. Retrieve Top Attacking IPs
+- **URL:** `/api/security/top-ips/`
+- **Method:** `GET`
+- **Description:** Gets the top 5 IP addresses that have generated the most threat logs.
+- **Response Example (200 OK):**
+  ```json
+  [
+    {
+      "ip": "192.168.1.15",
+      "attack_count": 84
+    },
+    {
+      "ip": "10.0.0.5",
+      "attack_count": 32
+    }
+  ]
+  ```
+
+### 5. Block an IP Address
+- **URL:** `/api/security/actions/block-ip/`
+- **Method:** `POST`
+- **Requires Auth:** Yes
+- **Description:** Manually blocks a specific IP address.
+- **Request Body:**
+  ```json
+  {
+    "ip": "192.168.1.15"
+  }
+  ```
+- **Response Example (200 OK):**
+  ```json
+  { "message": "IP blocked successfully" }
+  ```
+
+### 6. Resolve an Incident
+- **URL:** `/api/security/actions/resolve-incident/`
+- **Method:** `POST`
+- **Requires Auth:** Yes
+- **Description:** Marks a specific threat log incident as resolved.
+- **Request Body:**
+  ```json
+  {
+    "id": 1
+  }
+  ```
+- **Response Example (200 OK):**
+  ```json
+  { "message": "Incident resolved" }
+  ```
+
+### 7. Ignore an Incident
+- **URL:** `/api/security/actions/ignore-incident/`
+- **Method:** `POST`
+- **Requires Auth:** Yes
+- **Description:** Marks a specific threat log incident as ignored.
+- **Request Body:**
+  ```json
+  {
+    "id": 1
+  }
+  ```
+- **Response Example (200 OK):**
+  ```json
+  { "message": "Incident ignored" }
+  ```
+
+---
+
+## Other Integration Modules
+- **Authentication API:** `/api/auth/...` (Includes JWT endpoints)
+- **Products API:** `/api/products/...`
+- **Cart API:** `/api/cart/...`
