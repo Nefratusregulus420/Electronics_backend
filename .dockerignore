@@ -1,0 +1,18 @@
+# Docker Ignore
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.git
+.gitignore
+.vscode
+.idea
+venv/
+env/
+*.log
+db.sqlite3
+node_modules/
+build/
+dist/
+*.swp
+*.bak
